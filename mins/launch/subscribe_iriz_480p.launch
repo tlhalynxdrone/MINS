@@ -5,14 +5,11 @@
     <arg name="bag_start_time"  default="0" />
     <arg name="realtime"  default="true" />
     <!-- MASTER NODE -->
-    <node name="mins_subscribe" pkg="mins" type="subscribe" output="screen" clear_params="true" required="true">
+    <node name="mins_subscribe" pkg="mins" type="subscribe" clear_params="true" required="true">
         <param name="config_path"       type="str"  value="$(find mins)/config/$(arg config)/config.yaml" />
     </node>
 
-    <!-- ROS BAG -->
-     <node pkg="rosbag" type="play" name="rosbag" output="screen"
-          args="--clock -s $(arg bag_start_time) $(arg rosbag) "
-          unless="$(arg realtime)" />
+    <!-- ROS BAG RETIRé -->
 
     <node pkg="tf2_ros" type="static_transform_publisher" name="imu_to_base_link"
         args="-0.131 0.0 -0.1275 0 0 0 imu base_link" />
